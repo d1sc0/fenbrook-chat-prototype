@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fenbrook Building Safety — Reflective Practice Chat</title>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Main Learner View -->
+    <main class="chat-pane">
+      <header class="topbar">
+        <div class="brand">
+          <div class="avatar-badge"><img id="avatar-img" src="/avatars/hannah.png" alt="Persona portrait" /></div>
+          <div>
+            <h1 id="persona-title">Hannah Gallagher — Senior Housing Officer</h1>
+            <p id="persona-subtitle">Fenbrook Housing Association • Reflective Practice Prototype</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <span class="turn-pill" id="turn-pill">Turn 1 / 5</span>
+          <div class="desktop-actions">
+            <button class="btn btn-secondary btn-icon" id="export-btn" title="Download transcript (.md)" aria-label="Download transcript">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+            </button>
+            <button class="btn btn-secondary" id="restart-btn" title="Restart conversation">Restart</button>
+            <button class="btn btn-primary btn-icon" id="admin-toggle-btn" title="Admin Panel" aria-label="Admin Panel">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+              </svg>
+            </button>
+          </div>
+          <button class="btn btn-secondary btn-icon mobile-menu-btn" id="mobile-menu-btn" title="Menu" aria-label="Open menu">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="mobile-menu hidden" id="mobile-menu">
+        <button class="btn btn-secondary full-width" id="mobile-export-btn">Download Transcript (.md)</button>
+        <button class="btn btn-secondary full-width" id="mobile-restart-btn">Restart Conversation</button>
+        <button class="btn btn-primary full-width" id="mobile-admin-btn">Admin Settings &amp; Prompts</button>
+      </div>
+
+      <div class="context-banner" id="context-banner">
+        <div class="context-header">
+          <span class="context-label">Scenario Context</span>
+          <button class="context-toggle-btn" id="context-toggle-btn" type="button" aria-expanded="true">Hide</button>
+        </div>
+        <p class="context-text" id="context-text">
+          9:00 am in the depot kitchen. Yesterday at 4:30 pm you signed off 12 fire doors "pending minor snagging" after a tired supervisor leaned on you, even though two doors had 4–5 mm top gaps and one closer didn't latch.
+        </p>
+      </div>
+
+      <section class="messages" id="messages" aria-live="polite"></section>
+
+      <footer class="composer">
+        <div class="composer-inner">
+          <textarea
+            id="user-input"
+            rows="2"
+            placeholder="Reply as the Housing Officer... (Enter to send, Shift+Enter for new line)"
+          ></textarea>
+          <div class="composer-buttons">
+            <button class="btn btn-mic" id="mic-btn" type="button" title="Voice-to-text (for frontline staff on mobile/tablets)">
+              Mic
+            </button>
+            <button class="btn btn-send" id="send-btn" type="button">Send</button>
+          </div>
+        </div>
+        <p class="privacy-note">
+          Prototype note: Use fictional or anonymised details only — never enter real tenant names, flat numbers, or live defect addresses.
+        </p>
+      </footer>
+    </main>
+
+    <!-- Slide-out Admin Panel -->
+    <aside class="admin-panel hidden" id="admin-panel">
+      <div class="admin-header">
+        <div>
+          <h2>Learning Designer Admin</h2>
+          <p>Tweak the persona, prompt, or turn limit and restart live.</p>
+        </div>
+        <button class="btn-close" id="admin-close-btn" title="Close Admin Panel">&times;</button>
+      </div>
+
+      <div class="admin-body">
+        <label class="field-label" for="preset-select">Scenario Preset</label>
+        <select id="preset-select" class="field-input">
+          <option value="contractor">Hannah Gallagher — Contractor Pushback</option>
+          <option value="resident">Carol Evans — The Resident Challenge</option>
+          <option value="voids">Martin Fletcher — Empty-Flat Turnaround Rush</option>
+        </select>
+
+        <label class="field-label" for="system-prompt-input">System Prompt</label>
+        <textarea id="system-prompt-input" class="field-textarea"></textarea>
+
+        <div class="admin-actions">
+          <button class="btn btn-primary full-width" id="apply-restart-btn">Apply Prompt &amp; Restart Chat</button>
+          <button class="btn btn-secondary full-width" id="reset-preset-btn">Reset to Default Preset</button>
+        </div>
+
+        <div class="admin-status" id="admin-status"></div>
+      </div>
+    </aside>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
