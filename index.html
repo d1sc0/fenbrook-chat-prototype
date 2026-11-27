@@ -7,7 +7,7 @@
   <link rel="stylesheet" href="/src/style.css" />
 </head>
 <body>
-  <div class="app-shell">
+  <div class="app-shell" id="chat-view">
     <!-- Main Learner View -->
     <main class="chat-pane">
       <header class="topbar">
@@ -113,6 +113,46 @@
         <div class="admin-status" id="admin-status"></div>
       </div>
     </aside>
+  </div>
+
+  <!-- Standalone /voice Route -->
+  <div class="voice-shell hidden" id="voice-view">
+    <main class="voice-card">
+      <header class="voice-header">
+        <div class="brand">
+          <div class="avatar-badge"><img id="voice-avatar-img" src="/avatars/hannah.png" alt="Selected voice" /></div>
+          <div>
+            <h1>Fenbrook Voice Tester</h1>
+            <p>Test the three custom British AI voices directly</p>
+          </div>
+        </div>
+        <a href="/" class="btn btn-secondary" style="text-decoration: none;">Back to Chat</a>
+      </header>
+
+      <div class="voice-body">
+        <label class="field-label" for="voice-persona-select">Select Voice</label>
+        <select id="voice-persona-select" class="field-input">
+          <option value="contractor">Hannah Gallagher — Senior Housing Officer</option>
+          <option value="resident">Carol Evans — Residents' Safety Panel Rep</option>
+          <option value="voids">Martin Fletcher — Void &amp; Water Safety Lead</option>
+        </select>
+
+        <label class="field-label" for="voice-text-input">Text to Read Aloud</label>
+        <textarea
+          id="voice-text-input"
+          class="field-input voice-textarea"
+          rows="5"
+          placeholder="Type what you want read aloud..."
+        ></textarea>
+
+        <div class="voice-actions">
+          <button class="btn btn-primary" id="voice-send-btn" type="button">Send</button>
+          <span class="voice-status" id="voice-status"></span>
+        </div>
+
+        <audio id="voice-audio-player" class="voice-player hidden" controls></audio>
+      </div>
+    </main>
   </div>
 
   <script type="module" src="/src/main.js"></script>

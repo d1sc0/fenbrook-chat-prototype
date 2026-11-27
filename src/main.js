@@ -705,12 +705,72 @@ resetPresetBtn.addEventListener("click", () => {
   adminStatusEl.textContent = "Reset to default preset.";
 });
 
-// Boot
-loadSavedState();
-applyPresetUI(currentPresetId);
-setupMic();
-initFirebase()
-  .then(() => startNewChat())
-  .catch((err) => {
-    appendMessage("system", err?.message || "Failed to initialize Firebase.");
+// Route elements
+const chatViewEl = document.getElementById("chat-view");
+const voiceViewEl = document.getElementById("voice-view");
+const voiceAvatarImgEl = document.getElementById("voice-avatar-img");
+const voicePersonaSelectEl = document.getElementById("voice-persona-select");
+const voiceTextInputEl = document.getElementById("voice-text-input");
+const voiceSendBtnEl = document.getElementById("voice-send-btn");
+const voiceStatusEl = document.getElementById("voice-status");
+const voiceAudioPlayerEl = document.getElementById("voice-audio-player");
+
+function setupVoiceRoute() {
+  chatViewEl?.classList.add("hidden");
+  voiceViewEl?.classList.remove("hidden");
+
+  const updateVoiceAvatar = () => {
+    const p = PRESETS[voicePersonaSelectEl.value] || PRESETS.contractor;
+    if (voiceAvatarImgEl) {
+      voiceAvatarImgEl.src = p.avatar;
+      voiceAvatarImgEl.alt = p.title;
+    }
+  };
+  voicePersonaSelectEl?.addEventListener("change", updateVoiceAvatar);
+  updateVoiceAvatar();
+
+  const handleVoiceSend = async () => {
+    const text = voiceTextInputEl?.value.trim();
+    if (!text) return;
+    const presetId = voicePersonaSelectEl?.value || "contractor";
+    voiceSendBtnEl.disabled = true;
+    voiceSendBtnEl.textContent = "Generating...";
+    voiceStatusEl.textContent = "Generating audio...";
+
+    try {
+      const url = await generateGeminiTtsUrl(text, presetId);
+      voiceAudioPlayerEl.src = url;
+      voiceAudioPlayerEl.classList.remove("hidden");
+      voiceStatusEl.textContent = "Playing";
+      await voiceAudioPlayerEl.play();
+    } catch (err) {
+      voiceStatusEl.textContent = `Error: ${err?.message || "Failed to generate audio"}`;
+    } finally {
+      voiceSendBtnEl.disabled = false;
+      voiceSendBtnEl.textContent = "Send";
+    }
+  };
+
+  voiceSendBtnEl?.addEventListener("click", handleVoiceSend);
+  voiceTextInputEl?.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) {
+      e.preventDefault();
+      handleVoiceSend();
+    }
   });
+}
+
+// Boot
+const isVoiceRoute = window.location.pathname.replace(/\/+$/, "") === "/voice";
+if (isVoiceRoute) {
+  setupVoiceRoute();
+} else {
+  loadSavedState();
+  applyPresetUI(currentPresetId);
+  setupMic();
+  initFirebase()
+    .then(() => startNewChat())
+    .catch((err) => {
+      appendMessage("system", err?.message || "Failed to initialize Firebase.");
+    });
+}

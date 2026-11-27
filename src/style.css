@@ -457,8 +457,74 @@ html, body {
   transition: margin-right 0.2s ease;
 }
 
-.admin-panel.hidden {
+.admin-panel.hidden,
+.app-shell.hidden,
+.voice-shell.hidden,
+.voice-player.hidden {
   display: none;
+}
+
+/* /voice Route */
+.voice-shell {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 18px;
+  background: var(--bg);
+}
+
+.voice-card {
+  width: 100%;
+  max-width: 640px;
+  background: #ffffff;
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  box-shadow: 6px 6px 0 var(--ink);
+  overflow: hidden;
+}
+
+.voice-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 22px;
+  border-bottom: 2px solid var(--ink);
+  background: #f8fafc;
+}
+
+.voice-body {
+  padding: 20px 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.voice-textarea {
+  resize: vertical;
+  min-height: 120px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.voice-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.voice-status {
+  font-size: 13.5px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.voice-player {
+  width: 100%;
+  margin-top: 6px;
 }
 
 .admin-header {
