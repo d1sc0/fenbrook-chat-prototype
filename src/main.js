@@ -150,7 +150,8 @@ let cachedVoices = [];
 const TTS_VOICE_MAP = {
   contractor: "voice_51zbp2mw3jan",
   resident: "voice_6kgojgc8j7iu",
-  voids: "voice_igwrgp0yw9d9"
+  voids: "voice_igwrgp0yw9d9",
+  dave: "voice_cl875tbcy6oe"
 };
 
 function refreshVoices() {
@@ -251,7 +252,8 @@ function pcmBase64ToWavUrl(base64Pcm, sampleRate = 24000) {
 const TTS_STYLE_MAP = {
   contractor: "warm, approachable, straight-talking British colleague over coffee",
   resident: "direct, polite, grounded British resident",
-  voids: "calm, practical, supportive British housing specialist"
+  voids: "calm, practical, supportive British housing specialist",
+  dave: "warm, friendly Geordie Tyneside conversational tone"
 };
 
 async function generateGeminiTtsUrl(text, presetId) {
