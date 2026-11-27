@@ -1,6 +1,6 @@
 # Fenbrook Building Safety — Reflective Practice Chat
 
-A lightweight web prototype demonstrating AI-powered reflective practice conversations for UK social housing staff, built for the Level 4 Building Safety Competence microcredential.
+A lightweight web prototype demonstrating AI-powered reflective practice conversations for UK social housing staff, created as part of a **PGDip Learning Design university project** (a fictional Level 4 Building Safety Competence microcredential brief for Westbridge University and Fenbrook Housing Association, rather than a live or accredited statutory compliance tool).
 
 **Live Prototype:** https://fenbrook-safety-chat.web.app
 
