@@ -151,7 +151,8 @@ const TTS_VOICE_MAP = {
   contractor: "voice_51zbp2mw3jan",
   resident: "voice_6kgojgc8j7iu",
   voids: "voice_igwrgp0yw9d9",
-  dave: "voice_cl875tbcy6oe"
+  dave: "voice_cl875tbcy6oe",
+  nigel: "voice_vfpii02q4y5h"
 };
 
 function refreshVoices() {
@@ -253,7 +254,8 @@ const TTS_STYLE_MAP = {
   contractor: "warm, approachable, straight-talking British colleague over coffee",
   resident: "direct, polite, grounded British resident",
   voids: "calm, practical, supportive British housing specialist",
-  dave: "warm, friendly Geordie Tyneside conversational tone"
+  dave: "warm, friendly Geordie Tyneside conversational tone",
+  nigel: "eccentric, enthusiastic British mad scientist tone"
 };
 
 async function generateGeminiTtsUrl(text, presetId) {
